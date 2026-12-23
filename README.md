@@ -102,6 +102,38 @@ export default {
 };
 ```
 
+## Affiliate Admin Commands
+
+All three commands call the BB Clothings API (`BASE_URL`, default `https://api.bigandbroz.com`) and are
+visible only to members with **Manage Server** (adjust per role in Server Settings → Integrations).
+
+Optional `.env` keys:
+
+```
+AFFILIATE_CHANNEL=<channel id>   # restrict affiliate commands to one channel
+SITE_URL=https://bigandbroz.com  # used to build referral links
+```
+
+| Command | What it does |
+|---|---|
+| `/affiliate list [status] [search] [page]` | List affiliates with clicks / orders |
+| `/affiliate get id` | Details, referral link, payout details, stats |
+| `/affiliate create commission-type commission-value [name email \| user-id] [code] [phone] [upi-id] [status] [notes]` | Create an affiliate (ACTIVE by default) |
+| `/affiliate update id [status] [commission-type] [commission-value] [code] [name] [email] [phone] [notes]` | Change any field |
+| `/affiliate approve id [commission-value]` | Approve an application (→ ACTIVE) |
+| `/affiliate reject id [notes]` | Reject an application (→ REJECTED) |
+| `/affiliate-commission list [status] [affiliate-id] [page]` | List commissions |
+| `/affiliate-commission approve id [notes]` | Approve one (order must be DELIVERED) |
+| `/affiliate-commission cancel id [notes]` | Cancel one (not once PAID) |
+| `/affiliate-commission approve-eligible [affiliate-id] [min-days]` | Bulk-approve delivered orders past the return window (default 7 days) |
+| `/affiliate-payout create affiliate-id [method] [commission-ids] [notes]` | Bundle approved commissions into a PENDING payout |
+| `/affiliate-payout list [status] [affiliate-id] [page]` | List payouts (pending ones show UPI/bank details) |
+| `/affiliate-payout paid id [reference] [method] [notes]` | Mark paid (commissions → PAID) |
+| `/affiliate-payout cancel id [notes]` | Cancel a pending payout (commissions → APPROVED) |
+
+Weekly routine: `/affiliate list status:PENDING` → approve/reject → `/affiliate-commission approve-eligible`
+→ `/affiliate-payout create` per affiliate → pay → `/affiliate-payout paid`.
+
 ## Getting Your Bot Token
 
 1. Go to [Discord Developer Portal](https://discord.com/developers/applications)
