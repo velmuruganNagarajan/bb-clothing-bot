@@ -1,4 +1,4 @@
-import { SlashCommandBuilder, EmbedBuilder, PermissionFlagsBits } from 'discord.js';
+import { SlashCommandBuilder, EmbedBuilder } from 'discord.js';
 import {
     listCommissions,
     updateCommissionStatus,
@@ -37,7 +37,6 @@ export default {
     data: new SlashCommandBuilder()
         .setName('affiliate-commission')
         .setDescription('Review and approve affiliate commissions')
-        .setDefaultMemberPermissions(PermissionFlagsBits.ManageGuild)
         .addSubcommand((sub) =>
             sub
                 .setName('list')

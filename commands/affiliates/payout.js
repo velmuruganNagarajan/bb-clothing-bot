@@ -1,4 +1,4 @@
-import { SlashCommandBuilder, EmbedBuilder, PermissionFlagsBits } from 'discord.js';
+import { SlashCommandBuilder, EmbedBuilder } from 'discord.js';
 import { createPayout, listPayouts, updatePayoutStatus } from '../../services/affiliateService.js';
 import {
     COLORS,
@@ -61,7 +61,6 @@ export default {
     data: new SlashCommandBuilder()
         .setName('affiliate-payout')
         .setDescription('Create and settle affiliate payouts')
-        .setDefaultMemberPermissions(PermissionFlagsBits.ManageGuild)
         .addSubcommand((sub) =>
             sub
                 .setName('create')

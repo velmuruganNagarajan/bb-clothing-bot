@@ -104,8 +104,9 @@ export default {
 
 ## Affiliate Admin Commands
 
-All three commands call the BB Clothings API (`BASE_URL`, default `https://api.bigandbroz.com`) and are
-visible only to members with **Manage Server** (adjust per role in Server Settings → Integrations).
+All three commands call the BB Clothings API (`BASE_URL`, default `https://api.bigandbroz.com`).
+Like the other commands they need no special Discord permission; access is limited only by `AFFILIATE_CHANNEL`
+(adjust per role in Server Settings → Integrations).
 
 Optional `.env` keys:
 

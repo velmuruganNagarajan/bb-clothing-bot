@@ -1,4 +1,4 @@
-import { SlashCommandBuilder, EmbedBuilder, PermissionFlagsBits } from 'discord.js';
+import { SlashCommandBuilder, EmbedBuilder } from 'discord.js';
 import {
     listAffiliates,
     getAffiliate,
@@ -64,7 +64,6 @@ export default {
     data: new SlashCommandBuilder()
         .setName('affiliate')
         .setDescription('Manage affiliates')
-        .setDefaultMemberPermissions(PermissionFlagsBits.ManageGuild)
         .addSubcommand((sub) =>
             sub
                 .setName('list')
